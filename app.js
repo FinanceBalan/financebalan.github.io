@@ -74,7 +74,7 @@ const cloud = {
       if (window.OWNER_EMAIL && user.email !== window.OWNER_EMAIL) { $('#loginErr').textContent = `Акаунт ${user.email} не має доступу. Увійдіть акаунтом викладача.`; a.signOut(auth); return; }
       showApp(); const seen = {};
       fb.unsub.push(f.onSnapshot(f.collection(db, 'payments'), snap => { S.pay = snap.docs.map(d => ({ id: d.id, ...d.data() })); render(); }, e => toast('⚠️ Оплати з розкладу: ' + e.code)));
-      for (const c of COLS) fb.unsub.push(f.onSnapshot(f.collection(db, 'users', user.uid, c), { includeMetadataChanges: false }, snap => {
+      for (const c of COLS) fb.unsub.push(f.onSnapshot(f.collection(db, 'fin', user.uid, c), { includeMetadataChanges: false }, snap => {
         S[c] = snap.docs.map(d => d.data());
         if (c === 'cats' && !snap.metadata.fromCache && !seen.seed) { seen.seed = 1; if (!snap.size) seedCloud(); else { cloud.ready = true; render(); } }
         render();
