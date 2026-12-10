@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cut">
+<title>Гроші — облік витрат і доходів</title>
+<meta name="description" content="Особистий облік витрат, доходів і рахунків: Monobank, Bybit, готівка. Синхронізація телефон ↔ компʼютер.">
+<meta name="theme-color" content="#0B0E14">
+<meta name="robots" content="noindex">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Гроші">
+<style>html,body{background:#0B0E14}</style>
+<link rel="stylesheet" href="style.css?v=1">
+</head>
+<body>
+<div id="boot"><div class="boot-logo">₴</div></div>
+
+<section id="login" hidden>
+  <div class="login-box">
+    <div class="boot-logo">₴</div>
+    <h1>Гроші</h1>
+    <p class="muted">Витрати, доходи й рахунки — на телефоні й компʼютері.</p>
+    <form id="loginForm" class="form">
+      <label>Email<input type="email" name="email" autocomplete="email" required></label>
+      <label>Пароль<input type="password" name="pass" autocomplete="current-password" minlength="6" required></label>
+      <button class="btn wide">Увійти</button>
+      <button type="button" class="btn ghost wide" id="signup">Створити акаунт</button>
+      <button type="button" class="link" id="reset">Забув пароль</button>
+      <p class="err" id="loginErr" role="alert"></p>
+    </form>
+  </div>
+</section>
+
+<div id="app" hidden>
+  <header class="top">
+    <div><p class="muted small" id="hello">Усього грошей</p><h1 id="total">—</h1><p class="muted small" id="totalUsd"></p></div>
+    <button class="round" data-tab="more" aria-label="Налаштування">⚙️</button>
+  </header>
+  <main>
+    <section class="view" id="v-home"></section>
+    <section class="view" id="v-ops" hidden></section>
+    <section class="view" id="v-stats" hidden></section>
+    <section class="view" id="v-more" hidden></section>
+  </main>
+  <nav id="tabs">
+    <button data-tab="home" class="on"><i>🏠</i>Огляд</button>
+    <button data-tab="ops"><i>📋</i>Операції</button>
+    <button class="fab" id="addBtn" aria-label="Додати операцію">＋</button>
+    <button data-tab="stats"><i>📊</i>Статистика</button>
+    <button data-tab="more"><i>☰</i>Ще</button>
+  </nav>
+</div>
+
+<dialog id="sheet"><div id="sheetBody"></div></dialog>
+<div id="toast" hidden></div>
+
+<script src="config.js?v=1"></script>
+<script type="module" src="app.js?v=1"></script>
+<script>if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('sw.js'));</script>
+</body>
+</html>
