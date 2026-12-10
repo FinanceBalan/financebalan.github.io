@@ -15,7 +15,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Гроші">
 <style>html,body{background:#0B0E14}</style>
-<link rel="stylesheet" href="style.css?v=1">
+<link rel="stylesheet" href="style.css?v=2">
 </head>
 <body>
 <div id="boot"><div class="boot-logo">₴</div></div>
@@ -25,14 +25,9 @@
     <div class="boot-logo">₴</div>
     <h1>Гроші</h1>
     <p class="muted">Витрати, доходи й рахунки — на телефоні й компʼютері.</p>
-    <form id="loginForm" class="form">
-      <label>Email<input type="email" name="email" autocomplete="email" required></label>
-      <label>Пароль<input type="password" name="pass" autocomplete="current-password" minlength="6" required></label>
-      <button class="btn wide">Увійти</button>
-      <button type="button" class="btn ghost wide" id="signup">Створити акаунт</button>
-      <button type="button" class="link" id="reset">Забув пароль</button>
-      <p class="err" id="loginErr" role="alert"></p>
-    </form>
+    <div class="form"><button type="button" class="btn wide" id="google">Увійти через Google</button>
+      <p class="muted small">Тим самим акаунтом, що й у кабінеті викладача «Розкладу».</p>
+      <p class="err" id="loginErr" role="alert"></p></div>
   </div>
 </section>
 
@@ -59,8 +54,8 @@
 <dialog id="sheet"><div id="sheetBody"></div></dialog>
 <div id="toast" hidden></div>
 
-<script src="config.js?v=1"></script>
-<script type="module" src="app.js?v=1"></script>
+<script src="config.js?v=2"></script>
+<script type="module" src="app.js?v=2"></script>
 <script>if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('sw.js'));</script>
 </body>
 </html>
